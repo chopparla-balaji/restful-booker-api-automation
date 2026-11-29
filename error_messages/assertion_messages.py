@@ -1,9 +1,9 @@
 from typing import Final
-
+from utils.type_checker import stringType
 
 class AssertionMessages:
 
-    AUTH_FAILED:Final[str] = "Authentication failed"
-    RESP_BODY:Final[str] = "Response body should not be empty"
-    TOKEN_KEY_MISSING:Final[str] = "Token key missing"
-    TOKEN_EMPTY:Final[str] = "Token should not be empty"
+    AUTH_FAILED:Final[stringType] = "Authentication failed"
+    RESP_BODY:Final[stringType] = "Response body should not be empty"
+    TOKEN_KEY_MISSING:Final[stringType] = "Token key missing"
+    TOKEN_EMPTY:Final[stringType] = "Token should not be empty"

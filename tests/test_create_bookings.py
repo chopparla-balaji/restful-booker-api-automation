@@ -1,0 +1,31 @@
+from rest_api.rest_apis import RestApis
+from utils.test_data import TestData
+from utils.endpoints import Endpoints
+from utils.headers import Headers
+from error_messages.test_layer_errors import TestLayerErrors
+from utils.type_checker import intType
+from utils.constants import DICT_TYPE, BOOKING_ID, BOOKING
+
+class TestCreateBookings:
+
+    def test_create_bookings(self, auth_session) -> None:
+        request_body = {
+            "firstname": TestData.first_name,
+            "lastname": TestData.last_name,
+            "totalprice": TestData.total_price,
+            "depositpaid": TestData.deposit_paid,
+            "bookingdates": {
+                "checkin": TestData.check_in,
+                "checkout": TestData.check_out
+            },
+            "additionalneeds": TestData.additional_needs
+        }
+        rest_api = RestApis(auth_session)
+        response = rest_api.post_request(Endpoints.BOOKING_CREATE, request_body, {}, Headers.headers)
+        assert isinstance(response, DICT_TYPE), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert request_body == response.get(BOOKING), TestLayerErrors.REQUEST_RESPONSE_MISMATCH
+        assert BOOKING_ID in response, TestLayerErrors.ID_REQUIRED
+        assert isinstance(response.get(BOOKING_ID), intType), TestLayerErrors.INVALID_ID_TYPE
+        get_response = rest_api.get_request(Endpoints.BOOKING_ID.format(response.get(BOOKING_ID)))
+        assert isinstance(response, DICT_TYPE), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert request_body == get_response, TestLayerErrors.REQUEST_RESPONSE_MISMATCH

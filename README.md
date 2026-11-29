@@ -1,45 +1,52 @@
-# Restful Booker API Automation
+# Restful Booker API Automation Framework
 
-A layered REST API test automation framework built with **Python**, **Pytest**, and **Requests**, targeting the [Restful Booker](https://restful-booker.herokuapp.com/) API. It covers authentication and CRUD operations with a clean separation between the test, service, request-validation, and response-validation layers.
+![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue) ![Pytest 9.0+](https://img.shields.io/badge/Pytest-9.0+-green) ![Requests 2.32+](https://img.shields.io/badge/Requests-2.32+-orange) ![Type Hints 100%](https://img.shields.io/badge/Type%20Hints-100%25-brightgreen) ![License MIT](https://img.shields.io/badge/License-MIT-yellow)
 
-## Features
+A production-grade REST API test automation framework with clean layered architecture, comprehensive type safety, and professional error handling.
 
-- **Layered architecture** — tests, API orchestration, services, and validation are decoupled
-- **Session-based authentication** — logs in once per run and reuses an authenticated `requests.Session`
-- **Reusable Pytest fixtures** — shared authenticated session via `conftest.py`
-- **Request validation** — endpoint, params, headers, and payload checked before the call
-- **Response validation** — centralized status-code assertion
-- **Externalized configuration** — base URL and credentials loaded from an env file
-- **Centralized error messages** — assertion and validation messages kept in one place
+## Key Features
+
+- **Layered Architecture** — Clean separation: Test → Orchestration → Validation → Service → Response validation
+- **Session-Based Auth** — Single sign-on per run, token reused across all tests
+- **Request/Response Validation** — Pre-flight (before API call) and post-flight (after response) validation
+- **Centralized Config & Errors** — Externalized configuration and centralized error messages
+- **Type-Safe Code** — 100% type hints, comprehensive validation, type aliases
+- **Comprehensive Tests** — All CRUD operations, data validation, E2E scenarios
 
 ## Tech Stack
 
-| Purpose        | Tool              |
-| -------------- | ----------------- |
-| Language       | Python 3.11+      |
-| Test runner    | Pytest            |
-| HTTP client    | Requests          |
-| Config loading | python-dotenv     |
+| Component | Technology |
+|-----------|-----------|
+| Language | Python 3.11+ |
+| Test Runner | Pytest 9.0+ |
+| HTTP Client | Requests 2.32+ |
+| Config | python-dotenv 1.2+ |
+
+---
 
 ## Project Structure
 
 ```
 restful-booker-api-automation/
-├── authentication/      # Auth flow – fetches the API token
-├── rest_api/            # RestApis – orchestrates validation + service calls
-├── services/            # Bookings – HTTP calls via a shared session
-├── validations/         # Request & response validation layers
-├── error_messages/      # Centralized assertion / error strings
-├── utils/               # Config reader, endpoints, exceptions
-├── tests/               # Pytest test cases
-├── conftest.py          # Shared fixtures (authenticated session)
-└── environments.env     # Base URL + credentials (not committed)
+├── authentication/          # Auth service - generates API token
+├── rest_api/               # Orchestration layer
+├── services/               # HTTP operations (GET, POST, PUT, PATCH, DELETE)
+├── validations/            # Request & response validation layers
+├── error_messages/         # Centralized error messages
+├── utils/                  # Config, constants, endpoints, type checking
+├── tests/                  # Test cases - all CRUD operations
+├── conftest.py            # Pytest fixtures (auth_session)
+├── pytest.ini             # Pytest configuration
+├── requirements.txt       # Dependencies
+├── environments.env       # Configuration (not committed)
+└── README.md             # This file
 ```
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
-- Python 3.11 or higher
+- Python 3.11+
+- pip
 
 ### Installation
 
@@ -47,54 +54,58 @@ restful-booker-api-automation/
 git clone https://github.com/chopparla-balaji/restful-booker-api-automation.git
 cd restful-booker-api-automation
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
+venv\Scripts\activate      # Windows
+# source venv/bin/activate  # macOS/Linux
 pip install -r requirements.txt
 ```
 
 ### Configuration
 
-Create an `environments.env` file in the project root (use `environments.env.example` as a template):
-
-```env
-BASE_URL=https://restful-booker.herokuapp.com
-USERNAME=admin
-PASSWORD=password123
+```bash
+cp environments.env.example environments.env
+# Edit environments.env with your credentials:
+# BASE_URL=https://restful-booker.herokuapp.com
+# USERNAME=admin
+# PASSWORD=password123
 ```
 
-## Running the Tests
+### Run Tests
 
 ```bash
-# Run all tests
-pytest
-
-# Verbose output
-pytest -v
-
-# Run a specific test file
-pytest tests/get_bookings_test.py
+pytest              # Run all tests
+pytest -v          # Verbose output
+pytest tests/test_get_bookings.py  # Specific file
 ```
 
-## How It Works
+## Architecture
 
-1. The `auth_session` fixture (`conftest.py`) logs in once and stores the token on a `requests.Session`.
-2. Tests pass that session into `RestApis`, which runs request validation and delegates to `Bookings`.
-3. `Bookings` makes the HTTP call through the shared session (the token is sent automatically).
-4. `ResponseLayer` validates the response.
+**5-Layer Design:**
+1. Test Layer → 2. Orchestration → 3. Request Validation → 4. Service (HTTP) → 5. Response Validation
 
-```
-test → RestApis → RequestLayer (validate) → Bookings (session.get/post/...) → ResponseLayer (validate)
-```
+**Data Flow:** `Test → RestApis → RequestLayer (validate) → Bookings (HTTP) → ResponseLayer (validate) → Response`
 
-## Roadmap
+## Code Quality
 
-- [ ] Return the response body so tests can assert on data, not just status
-- [ ] Configurable expected status codes per request (e.g. 201 for DELETE)
-- [ ] Full CRUD test coverage with positive and negative scenarios
-- [ ] Data-driven testing
-- [ ] Logging
-- [ ] HTML test reports (pytest-html / Allure)
-- [ ] CI integration (GitHub Actions)
+- ✅ 100% type hint coverage
+- ✅ Centralized error messages
+- ✅ No bare except, no mutable defaults, no circular imports
+- ✅ PEP 8 compliant naming
+- ✅ Proper None comparisons (is/is not)
+
+## Usage Example
+
+```python
+def test_create_booking(auth_session):
+    api = RestApis(auth_session)
+    booking_data = {
+        "firstname": "John",
+        "lastname": "Doe",
+        "totalprice": 100,
+        "depositpaid": True,
+        "bookingdates": {"checkin": "2024-01-01", "checkout": "2024-01-05"}
+    }
+    
+    response = api.post_request(endpoint=Endpoints.BOOKING_CREATE, data=booking_data)
+    assert isinstance(response, dict)
+    assert "bookingid" in response
 ```

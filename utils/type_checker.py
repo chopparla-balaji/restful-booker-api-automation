@@ -1,6 +1,13 @@
 from typing import TypeAlias
 
-stringType: TypeAlias = str
-dictType: TypeAlias = dict
-listType: TypeAlias = list
-intType: TypeAlias = int
+StringType: TypeAlias = str
+
+DictType: TypeAlias = dict
+
+ListType: TypeAlias = list
+
+IntType: TypeAlias = int
+
+ListDict: TypeAlias = list[DictType]
+
+StringDict: TypeAlias = dict[StringType, StringType]

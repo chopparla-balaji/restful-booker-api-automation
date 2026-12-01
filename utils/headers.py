@@ -1,6 +1,7 @@
+from utils.type_checker import StringDict
 
 class Headers:
 
-    headers = {
+    headers: StringDict = {
         "Content-Type": "application/json",
     }

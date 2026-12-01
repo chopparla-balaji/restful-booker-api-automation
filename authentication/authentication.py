@@ -3,12 +3,13 @@ from utils.headers import Headers
 from utils.endpoints import Endpoints
 from utils.constants import TOKEN
 from utils.config_reader import ConfigReader
+from utils.type_checker import StringDict
 from error_messages.assertion_messages import AssertionMessages
 
 class Authentication:
 
     def auth_token(self) -> str:
-        request_body:dict[str, str] = {
+        request_body:StringDict = {
             "username": ConfigReader.USERNAME,
             "password": ConfigReader.PASSWORD
         }

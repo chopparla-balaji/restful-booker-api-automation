@@ -1,9 +1,9 @@
 from typing import Final
-from utils.type_checker import stringType
+from utils.type_checker import StringType
 
 class Endpoints:
 
-    AUTH:Final[stringType] = "/auth"
-    BOOKINGS:Final[stringType] = "/booking"
-    BOOKING_ID: stringType = "/booking/{0}"
-    BOOKING_CREATE:Final[stringType] = "/booking"
+    AUTH:Final[StringType] = "/auth"
+    BOOKINGS:Final[StringType] = "/booking"
+    BOOKING_ID: StringType = "/booking/{0}"
+    BOOKING_CREATE:Final[StringType] = "/booking"

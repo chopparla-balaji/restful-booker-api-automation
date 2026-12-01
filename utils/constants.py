@@ -1,17 +1,14 @@
 from typing import Final
-from utils.type_checker import stringType
+from utils.type_checker import StringType
 
-DICT_TYPE: Final = dict
-LIST_TYPE: Final = list
+SPECIFIC_BOOKING_ID: Final[StringType] = "1"
+UPDATE_BOOKING_ID: Final[StringType] = "2"
+PARTIAL_UPDATE_BOOKING_ID: Final[StringType] = "3"
+DELETE_BOOKING_ID: Final[StringType] = "4"
 
-SPECIFIC_BOOKING_ID: Final[stringType] = "1"
-UPDATE_BOOKING_ID: Final[stringType] = "2"
-PARTIAL_UPDATE_BOOKING_ID: Final[stringType] = "3"
-DELETE_BOOKING_ID: Final[stringType] = "4"
+TOKEN:Final[StringType] = "token"
 
-TOKEN:Final[stringType] = "token"
+BOOKING_ID:Final[StringType] = "bookingid"
+BOOKING: Final[StringType] = "booking"
 
-BOOKING_ID:Final[stringType] = "bookingid"
-BOOKING: Final[stringType] = "booking"
-
-BOOKING_KEYS: Final[list[stringType]] = ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates"]
+BOOKING_KEYS: Final[list[StringType]] = ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates"]

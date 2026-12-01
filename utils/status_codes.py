@@ -1,7 +1,8 @@
+from utils.type_checker import StringDict
 
 class StatusCodes:
 
-    STATUS_CODES: dict[str, str] = {
+    STATUS_CODES: StringDict = {
         "GET": "200",
         "POST": "200",
         "PUT": "200",

@@ -95,17 +95,22 @@ pytest tests/test_get_bookings.py  # Specific file
 ## Usage Example
 
 ```python
-def test_create_booking(auth_session):
-    api = RestApis(auth_session)
-    booking_data = {
-        "firstname": "John",
-        "lastname": "Doe",
-        "totalprice": 100,
-        "depositpaid": True,
-        "bookingdates": {"checkin": "2024-01-01", "checkout": "2024-01-05"}
-    }
-    
-    response = api.post_request(endpoint=Endpoints.BOOKING_CREATE, data=booking_data)
-    assert isinstance(response, dict)
-    assert "bookingid" in response
+    def test_create_bookings(self, auth_session: requests.Session) -> None:
+        request_body = {
+            "firstname": TestData.first_name,
+            "lastname": TestData.last_name,
+            "totalprice": TestData.total_price,
+            "depositpaid": TestData.deposit_paid,
+            "bookingdates": {
+                "checkin": TestData.check_in,
+                "checkout": TestData.check_out
+            },
+            "additionalneeds": TestData.additional_needs
+        }
+        rest_api = RestApis(auth_session)
+        response = rest_api.post_request(Endpoints.BOOKING_CREATE, request_body, {}, Headers.headers)
+        assert isinstance(response, DictType), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert request_body == response.get(BOOKING), TestLayerErrors.REQUEST_RESPONSE_MISMATCH
+        assert BOOKING_ID in response, TestLayerErrors.ID_REQUIRED
+        assert isinstance(response.get(BOOKING_ID), IntType), TestLayerErrors.INVALID_ID_TYPE
 ```

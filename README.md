@@ -68,7 +68,7 @@ pip install -r requirements.txt
 cp environments.env.example environments.env
 # Edit environments.env with your credentials:
 # BASE_URL=https://restful-booker.herokuapp.com
-# USERNAME=admin
+# TEST_USERNAME=admin
 # PASSWORD=password123
 ```
 
@@ -96,6 +96,14 @@ pytest tests/test_get_bookings.py  # Specific file
 - ✅ Proper None comparisons (is/is not)
 
 ## Usage Example
+
+## CI/CD
+
+This framework is configured for Jenkins pipeline execution. See the deployment configuration:
+
+**[restful-booker-api-deployment](https://github.com/chopparla-balaji/restful-booker-api-deployment)**
+
+---
 
 ```python
     def test_create_bookings(self, auth_session: requests.Session) -> None:

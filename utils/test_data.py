@@ -3,7 +3,7 @@ from faker import Faker
 
 class TestData:
 
-    fake = Faker()
+    fake: Faker = Faker()
     first_name: str = fake.first_name()
     last_name: str = fake.last_name()
     total_price: int = fake.random_int(min=10, max=99)

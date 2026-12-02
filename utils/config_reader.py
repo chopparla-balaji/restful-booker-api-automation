@@ -9,4 +9,4 @@ class ConfigReader:
 
     USERNAME: Final[str] = os.getenv("USERNAME", "")
     PASSWORD: Final[str] = os.getenv("PASSWORD", "")
-    BASE_URL: str = os.getenv("BASE_URL", "")
+    BASE_URL: Final[str] = os.getenv("BASE_URL", "")

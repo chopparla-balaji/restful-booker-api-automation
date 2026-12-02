@@ -6,7 +6,7 @@ from utils.headers import Headers
 from error_messages.test_layer_errors import TestLayerErrors
 from utils.constants import PARTIAL_UPDATE_BOOKING_ID
 from utils.type_checker import StringAnyDict
-import json
+from copy import deepcopy
 
 
 class TestPartialUpdateBookings:
@@ -26,7 +26,7 @@ class TestPartialUpdateBookings:
             for fields in request_body
             if not isinstance(request_body[fields], dict)
         ), TestLayerErrors.REQUEST_RESPONSE_MISMATCH
-        clone_request_body = json.loads(json.dumps(request_body))
+        clone_request_body = deepcopy(request_body)
         while any(
             isinstance(clone_request_body[fields], dict)
             for fields in clone_request_body

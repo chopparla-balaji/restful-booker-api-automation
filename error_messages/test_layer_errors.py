@@ -4,7 +4,6 @@ from utils.type_checker import StringType
 
 class TestLayerErrors:
 
-    AUTH_FAILED: Final[StringType] = "Authentication failed"
     RESP_TYPE_NOT_MATCH: Final[StringType] = "Response type did not match"
     REQUEST_RESPONSE_MISMATCH: Final[StringType] = "Request and response do not match"
     INVALID_LIST_ITEM_TYPE: Final[StringType] = (

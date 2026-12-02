@@ -4,8 +4,9 @@ from typing import Final
 
 load_dotenv("environments.env", override=True)
 
+
 class ConfigReader:
 
-    USERNAME:Final[str] = os.getenv("USERNAME")
-    PASSWORD:Final[str] = os.getenv("PASSWORD")
-    BASE_URL:str = os.getenv("BASE_URL")
+    USERNAME: Final[str] = os.getenv("USERNAME", "")
+    PASSWORD: Final[str] = os.getenv("PASSWORD", "")
+    BASE_URL: str = os.getenv("BASE_URL", "")

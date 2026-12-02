@@ -1,13 +1,13 @@
-from typing import TypeAlias
+from typing import TypeAlias, Any
 
 StringType: TypeAlias = str
 
 DictType: TypeAlias = dict
 
-ListType: TypeAlias = list
-
 IntType: TypeAlias = int
 
-ListDict: TypeAlias = list[DictType]
+ListDict: TypeAlias = list[dict]
 
-StringDict: TypeAlias = dict[StringType, StringType]
+StringDict: TypeAlias = dict[str, str]
+
+StringAnyDict: TypeAlias = dict[str, Any]

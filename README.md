@@ -38,9 +38,12 @@ restful-booker-api-automation/
 ├── conftest.py            # Pytest fixtures (auth_session)
 ├── pytest.ini             # Pytest configuration
 ├── requirements.txt       # Dependencies
+├── .flake8                # Flake8 config (max-line-length = 88, matches black)
 ├── environments.env       # Configuration (not committed)
 └── README.md             # This file
 ```
+
+> Each package directory contains an `__init__.py` for proper module resolution.
 
 ## Quick Start
 
@@ -96,21 +99,32 @@ pytest tests/test_get_bookings.py  # Specific file
 
 ```python
     def test_create_bookings(self, auth_session: requests.Session) -> None:
-        request_body = {
+        request_body: StringAnyDict = {
             "firstname": TestData.first_name,
             "lastname": TestData.last_name,
             "totalprice": TestData.total_price,
             "depositpaid": TestData.deposit_paid,
             "bookingdates": {
                 "checkin": TestData.check_in,
-                "checkout": TestData.check_out
+                "checkout": TestData.check_out,
             },
-            "additionalneeds": TestData.additional_needs
+            "additionalneeds": TestData.additional_needs,
         }
         rest_api = RestApis(auth_session)
-        response = rest_api.post_request(Endpoints.BOOKING_CREATE, request_body, {}, Headers.headers)
-        assert isinstance(response, DictType), TestLayerErrors.RESP_TYPE_NOT_MATCH
-        assert request_body == response.get(BOOKING), TestLayerErrors.REQUEST_RESPONSE_MISMATCH
+        response = rest_api.post_request(
+            Endpoints.BOOKING_CREATE, request_body, {}, Headers.headers
+        )
+        assert isinstance(response, dict), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert request_body == response.get(
+            BOOKING
+        ), TestLayerErrors.REQUEST_RESPONSE_MISMATCH
         assert BOOKING_ID in response, TestLayerErrors.ID_REQUIRED
-        assert isinstance(response.get(BOOKING_ID), IntType), TestLayerErrors.INVALID_ID_TYPE
+        assert isinstance(
+            response.get(BOOKING_ID), int
+        ), TestLayerErrors.INVALID_ID_TYPE
+        get_response = rest_api.get_request(
+            Endpoints.BOOKING_ID.format(response.get(BOOKING_ID))
+        )
+        assert isinstance(response, dict), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert request_body == get_response, TestLayerErrors.REQUEST_RESPONSE_MISMATCH
 ```

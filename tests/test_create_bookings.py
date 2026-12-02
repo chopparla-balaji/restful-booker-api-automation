@@ -1,3 +1,4 @@
+import pytest
 from rest_api.rest_apis import RestApis
 from utils.test_data import TestData
 from utils.endpoints import Endpoints
@@ -8,6 +9,7 @@ from utils.type_checker import StringAnyDict
 import requests
 
 
+@pytest.mark.post
 class TestCreateBookings:
 
     def test_create_bookings(self, auth_session: requests.Session) -> None:

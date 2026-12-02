@@ -1,3 +1,4 @@
+import pytest
 import requests
 from rest_api.rest_apis import RestApis
 from utils.test_data import TestData
@@ -9,6 +10,7 @@ from utils.type_checker import StringAnyDict
 from copy import deepcopy
 
 
+@pytest.mark.patch
 class TestPartialUpdateBookings:
 
     def test_partial_update_bookings(self, auth_session: requests.Session) -> None:

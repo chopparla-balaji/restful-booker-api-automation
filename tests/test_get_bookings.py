@@ -1,3 +1,4 @@
+import pytest
 from rest_api.rest_apis import RestApis
 from utils.endpoints import Endpoints
 import requests
@@ -5,6 +6,7 @@ from error_messages.test_layer_errors import TestLayerErrors
 from utils.constants import BOOKING_ID, SPECIFIC_BOOKING_ID, BOOKING_KEYS
 
 
+@pytest.mark.get
 class TestGetBookings:
 
     def test_get_bookings(self, auth_session: requests.Session) -> None:

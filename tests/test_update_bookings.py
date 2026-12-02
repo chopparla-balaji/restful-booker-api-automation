@@ -1,3 +1,4 @@
+import pytest
 import requests
 from rest_api.rest_apis import RestApis
 from utils.test_data import TestData
@@ -8,6 +9,7 @@ from utils.constants import UPDATE_BOOKING_ID, BOOKING_KEYS
 from utils.type_checker import StringAnyDict
 
 
+@pytest.mark.put
 class TestUpdateBookings:
 
     def test_update_bookings(self, auth_session: requests.Session) -> None:

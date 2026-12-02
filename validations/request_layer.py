@@ -7,7 +7,7 @@ class RequestLayer:
 
     def validate_request_data(
         self,
-        endpoint: StringType,
+        endpoint: StringType | None = None,
         params: StringDict | None = None,
         headers: StringDict | None = None,
     ) -> None:

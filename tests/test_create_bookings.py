@@ -39,5 +39,5 @@ class TestCreateBookings:
         get_response = rest_api.get_request(
             Endpoints.BOOKING_ID.format(response.get(BOOKING_ID))
         )
-        assert isinstance(response, dict), TestLayerErrors.RESP_TYPE_NOT_MATCH
+        assert isinstance(get_response, dict), TestLayerErrors.RESP_TYPE_NOT_MATCH
         assert request_body == get_response, TestLayerErrors.REQUEST_RESPONSE_MISMATCH

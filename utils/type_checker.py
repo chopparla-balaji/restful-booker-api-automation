@@ -4,6 +4,8 @@ StringType: TypeAlias = str
 
 IntType: TypeAlias = int
 
+DictType: TypeAlias = dict
+
 ListDict: TypeAlias = list[dict]
 
 StringDict: TypeAlias = dict[str, str]
